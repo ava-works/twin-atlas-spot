@@ -69,12 +69,12 @@ function paintMarks(now) {
     const pulse = age < 0.6 ? 1 + (0.6 - age) * 0.9 : 1;
     const radius = Math.min(48, Math.max(24, difference.radius * 0.82)) * pulse;
     ctx.strokeStyle = '#e4572e';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 7.5;
     ctx.beginPath();
     ctx.arc(difference.x, difference.y, radius, 0, Math.PI * 2);
     ctx.stroke();
     ctx.strokeStyle = 'rgba(255,250,240,0.95)';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.arc(difference.x, difference.y, radius + 4, 0, Math.PI * 2);
     ctx.stroke();

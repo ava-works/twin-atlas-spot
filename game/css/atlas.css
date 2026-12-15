@@ -165,6 +165,10 @@ kbd {
   font-size: 15px;
 }
 .proof-chip strong { color: var(--gold); font-family: var(--font-display); font-size: 18px; }
+.proof-lead { font-size: 17px; padding: 7px 20px; background: var(--teal-deep); }
+.proof-lead strong { font-size: 22px; }
+.proof-support { font-size: 13px; padding: 6px 13px; opacity: 0.82; }
+.proof-support strong { font-size: 15px; }
 #footbar {
   display: flex;
   justify-content: space-between;

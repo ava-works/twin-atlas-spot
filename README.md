@@ -2,7 +2,7 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/ava-works/twin-atlas-spot/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/ava-works/twin-atlas-spot/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
 
-# Twin Atlas — 60 scenes, 10 worlds, 720 differences, 4 modes
+# Twin Atlas — 60 Scenes, 720 Differences, 4 Modes
 
 A spot-the-difference game drawn entirely in code. Ten illustrated worlds —
 Harbor Dawn, Pinewood Village, Desert Bazaar, Snowcap Town, Autumn Orchard,
