@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Twin Atlas: a spot-the-difference game with 60 scenes, 10 worlds, 720 differences and 4 modes, drawn entirely in code.">
+<title>Twin Atlas — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='17' fill='none' stroke='%2314635d' stroke-width='7'/%3E%3Ccircle cx='42' cy='32' r='17' fill='none' stroke='%23e4572e' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lens lens-a"></span><span class="lens lens-b"></span></div>
+      <div>
+        <h1>Twin Atlas</h1>
+        <p id="scene-line">Harbor Dawn — Scene 1 of 60</p>
+      </div>
+    </div>
+    <div id="readouts" aria-live="polite">
+      <div class="readout readout-remaining">
+        <span class="readout-label">Differences left</span>
+        <strong id="remaining-count">12</strong>
+        <span id="found-pips" aria-hidden="true"></span>
+      </div>
+      <div class="readout">
+        <span class="readout-label">Time</span>
+        <strong id="timer-text">4:00</strong>
+        <span id="timer-track"><span id="timer-fill"></span></span>
+      </div>
+      <div class="readout">
+        <span class="readout-label">Score</span>
+        <strong id="score-text">0</strong>
+        <span id="combo-text">combo x1</span>
+      </div>
+      <div class="readout">
+        <span class="readout-label">Mistakes</span>
+        <strong id="hearts-text">♥♥♥♥♥</strong>
+        <span id="mode-text">Campaign</span>
+      </div>
+    </div>
+    <nav id="actions">
+      <button id="hint-button" type="button">Hint <kbd>H</kbd></button>
+      <button id="pause-button" type="button">Pause <kbd>P</kbd></button>
+      <button id="map-button" type="button">Atlas map</button>
+      <button id="sound-button" type="button">Sound on</button>
+    </nav>
+  </header>
+
+  <main id="stage-wrap">
+    <section id="play-screen">
+      <div id="panel-labels">
+        <span class="panel-label">Original</span>
+        <span id="banner" role="status">Find all 12 differences. Click either picture.</span>
+        <span class="panel-label">Twin</span>
+      </div>
+      <canvas id="stage" width="1164" height="528" tabindex="0"
+        aria-label="Two near-identical pictures. Click a difference in either picture, or move the ring with arrow keys and press Enter."></canvas>
+      <div id="proof-strip" aria-label="What is in the game">
+        <span class="proof-chip"><strong>60</strong> scenes</span>
+        <span class="proof-chip"><strong>10</strong> worlds</span>
+        <span class="proof-chip"><strong>720</strong> differences</span>
+        <span class="proof-chip"><strong>12</strong> mutation kinds</span>
+        <span class="proof-chip"><strong>4</strong> modes</span>
+        <span class="proof-chip"><strong>180</strong> stars to earn</span>
+      </div>
+    </section>
+
+    <section id="map-screen" hidden>
+      <div id="map-head">
+        <div>
+          <h2>The Atlas</h2>
+          <p id="map-sub">Ten worlds, six scenes each. Clear a scene to open the next.</p>
+        </div>
+        <div id="mode-picker" role="group" aria-label="Mode">
+          <button type="button" data-mode="campaign" class="mode-on">Campaign</button>
+          <button type="button" data-mode="blitz">Blitz 90s</button>
+          <button type="button" data-mode="zen">Zen</button>
+          <button type="button" data-mode="daily">Daily Twin</button>
+        </div>
+      </div>
+      <div id="world-grid"></div>
+      <div class="atlas-strip">
+        <div class="atlas-strip-cell">
+          <strong>12 mutation kinds in every scene</strong>
+          <span>Vanished, recoloured, grown, shrunk, flipped, shifted, striped, re-signed, shaded, doubled, tilted, re-windowed.</span>
+        </div>
+        <div class="atlas-strip-cell">
+          <strong>Difficulty that climbs</strong>
+          <span>Gentle to Master across 60 scenes: denser pictures, subtler changes, shorter clocks, fewer hints.</span>
+        </div>
+        <div class="atlas-strip-cell">
+          <strong>180 stars to earn</strong>
+          <span>Three stars a scene for a clean hunt. Wrong marks cost 8 seconds and a heart; hints cost 60 points.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="results-screen" hidden>
+      <div id="results-card">
+        <p id="results-kicker">Scene clear</p>
+        <h2 id="results-title">All 12 differences found</h2>
+        <div id="results-stars" aria-label="Stars earned">★★★</div>
+        <dl id="results-stats"></dl>
+        <div id="results-progress">
+          <span id="results-progress-label">Atlas progress</span>
+          <span id="results-progress-track"><span id="results-progress-fill"></span></span>
+          <strong id="results-progress-text">1 of 60 scenes</strong>
+        </div>
+        <div id="results-actions">
+          <button id="next-scene-button" type="button">Next scene</button>
+          <button id="replay-button" type="button">Replay for 3 stars</button>
+          <button id="results-map-button" type="button">Atlas map</button>
+        </div>
+      </div>
+      <aside id="results-side">
+        <h3>Worlds in the Atlas</h3>
+        <ul id="results-worlds"></ul>
+        <p id="results-note">Every scene hides 12 differences drawn from 12 mutation kinds: vanished, recoloured, grown, shrunk, flipped, shifted, striped, re-signed, shaded, doubled, tilted and re-windowed.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer id="footbar">
+    <span>Click either picture to mark a difference.</span>
+    <span>Arrow keys move the ring, Enter marks, H hints, P pauses.</span>
+    <span id="foot-progress">0 of 60 scenes clear</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
