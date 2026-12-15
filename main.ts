@@ -2,14 +2,13 @@
 // output directory and write the dossier the judge reads, using the kit
 // library in vendor/ exactly as supplied.
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 const root = import.meta.dirname;
 const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 cpSync(join(root, 'game'), join(output, 'game'), { recursive: true });
 cpSync(join(root, 'screenshots'), join(output, 'screenshots'), { recursive: true });
